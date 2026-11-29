@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Treasure Hunt</title><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;
+background:#14121f;color:#eee;font:18px/1.5 system-ui,sans-serif;padding:24px;text-align:center}
+main{max-width:420px}h1{font-size:1.1rem;opacity:.6;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.big{font-size:3rem;margin:.2em 0}p{margin:.6em 0}</style></head>
+<body><main><h1>Treasure Hunt</h1>
+<div id="ok" hidden><div class="big">🔓</div><p>Un autre indice! tu es en feu! Le prochain est difficile, tu auras peut-être besoin d&#x27;un imperméable pour le trouver.</p></div>
+<div id="locked" hidden><div class="big">🔒</div><p>Du calme, du calme! Tu as un autre code QR à trouver avant!</p></div></main><script>const ME="snack",ME_SECRET="snack",PREV="musique",PREV_SECRET="musique";
+const KEY="qrhunt";
+function get(){try{const v=localStorage.getItem(KEY);if(v)return JSON.parse(v)}catch(e){}
+  const m=document.cookie.match(/(?:^|; )qrhunt=([^;]*)/);try{return m?JSON.parse(decodeURIComponent(m[1])):{}}catch(e){return{}}}
+function set(o){const s=JSON.stringify(o);try{localStorage.setItem(KEY,s)}catch(e){}
+  document.cookie="qrhunt="+encodeURIComponent(s)+";path=/;max-age=31536000;SameSite=Lax"}
+const st=get();
+if(PREV===null||st[PREV]===PREV_SECRET){st[ME]=ME_SECRET;set(st);
+  document.getElementById("ok").hidden=false}
+else document.getElementById("locked").hidden=false;
+</script></body></html>
